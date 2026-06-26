@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Expense &amp; Budget Visualizer</title>
+  <link rel="stylesheet" href="css/app.css" />
+</head>
+
+<body>
+  <div id="app">
+
+    <header>
+      <div class="header-spacer"></div>
+      <h1>Expense &amp; Budget Visualizer</h1>
+      <!-- Dark/Light mode toggle -->
+      <button id="theme-toggle" class="theme-toggle" type="button" aria-label="Toggle dark mode">
+        <span class="theme-icon">🌙</span>
+      </button>
+    </header>
+
+    <div id="notification-container" role="status" aria-live="polite"></div>
+
+    <!-- Custom confirm modal -->
+    <div id="confirm-modal" class="modal-overlay" role="dialog" aria-modal="true" aria-labelledby="modal-title"
+      style="display:none">
+      <div class="modal-box">
+        <p class="modal-title" id="modal-title">Dhida Says :</p>
+        <p class="modal-message" id="modal-message"></p>
+        <div class="modal-actions">
+          <button type="button" id="modal-cancel" class="modal-btn modal-btn-cancel">Cancel</button>
+          <button type="button" id="modal-confirm" class="modal-btn modal-btn-confirm">OK</button>
+        </div>
+      </div>
+    </div>
+
+    <main class="layout-grid">
+
+      <section id="balance-section" aria-label="Financial Summary">
+        <p class="balance-label">TOTAL BALANCE</p>
+        <p class="balance-total" id="balance-total">$0.00</p>
+      </section>
+
+      <section id="form-section" aria-label="Add Transaction">
+        <h2>Add Transaction</h2>
+        <form id="transaction-form" novalidate>
+          <label for="description">Item Name
+            <input type="text" id="description" name="description" maxlength="100" placeholder="" autocomplete="off" />
+          </label>
+          <label for="amount">Amount
+            <input type="number" id="amount" name="amount" min="0" step="any" placeholder="$0.00" />
+          </label>
+          <label for="category">Category
+            <select id="category" name="category">
+              <option value="Food">Food</option>
+              <option value="Transport">Transport</option>
+              <option value="Fun">Fun</option>
+            </select>
+          </label>
+          <!-- Custom category row -->
+          <div class="add-category-row">
+            <input type="text" id="new-category-input" placeholder="New category name" maxlength="30"
+              autocomplete="off" />
+            <button type="button" id="btn-add-category" class="btn-add-category">+ Add</button>
+          </div>
+          <!-- Custom category tags (deletable) -->
+          <div id="custom-category-tags" class="custom-category-tags"></div>
+          <button type="submit">Add Transaction</button>
+        </form>
+      </section>
+
+      <section id="history-section" aria-label="Transaction History">
+        <div class="history-header">
+          <h2>Transactions</h2>
+          <button id="btn-clear-all" type="button" class="btn-clear-all">Clear All</button>
+        </div>
+        <div class="sort-bar">
+          <span class="sort-label">Sort by:</span>
+          <button type="button" class="sort-btn active" data-sort="amount">Amount <span
+              class="sort-arrow">↓</span></button>
+          <button type="button" class="sort-btn" data-sort="category">Category <span
+              class="sort-arrow">↓</span></button>
+        </div>
+        <ul id="transaction-list" class="transaction-list" aria-label="Transactions">
+          <li class="empty-message">No transactions recorded yet.</li>
+        </ul>
+      </section>
+
+      <section id="chart-section" aria-label="Spending by Category">
+        <h2>Spending by Category</h2>
+        <canvas id="spending-chart" width="400" height="300" aria-label="Spending pie chart"></canvas>
+        <p id="chart-placeholder" class="chart-placeholder" style="display:none">No spending data to visualize yet.</p>
+        <div id="chart-legend" class="chart-legend"></div>
+      </section>
+
+    </main>
+
+  </div>
+
+  <script src="js/app.js"></script>
+</body>
+
+</html>
